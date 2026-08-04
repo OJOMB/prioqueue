@@ -36,6 +36,11 @@ func NewIntHeapMax(is ...int) *IntHeapMax {
 }
 
 // first satisfy the sort.Interface
+// type Interface interface {
+// 	Len() int
+// 	Less(i, j int) bool
+// 	Swap(i, j int)
+// }
 
 // NB we define these methods on IntHeap.
 // Go's rule: the method set of *T includes all methods declared with receiver T,
@@ -72,6 +77,11 @@ func (ih intFlatStore) Swap(i, j int) {
 }
 
 // now implement the rest of the heap.Interface
+// type Interface interface {
+// 	sort.Interface
+// 	Push(x any) // add x as element Len()
+// 	Pop() any   // remove and return element Len() - 1.
+// }
 
 // Push adds x to the end of the IntHeap slice
 func (ih *intFlatStore) Push(x any) {

@@ -3,6 +3,7 @@ package main
 import (
 	"container/heap"
 	"fmt"
+	"prioqueue/internal/heaps"
 	"prioqueue/internal/queue"
 )
 
@@ -27,7 +28,7 @@ func main() {
 		fmt.Println(heap.Pop(maxIntHeap)) // always removes the largest, O(log n)
 	}
 
-	handrolledMinHeap := &queue.MinHeap{}
+	handrolledMinHeap := heaps.NewMinHeap()
 	handrolledMinHeap.Push(5)
 	handrolledMinHeap.Push(2)
 	handrolledMinHeap.Push(8)
